@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maaf yaaa, Ucul sayang 🌸</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Caveat:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --blush: #f7dde3;
+        --blush-deep: #eeb8c6;
+        --rose: #d97e96;
+        --rose-deep: #b85c76;
+        --plum: #5c2a3d;
+        --cream: #fff8f5;
+        --gold: #cf9d6f;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        background: linear-gradient(
+          180deg,
+          var(--cream) 0%,
+          var(--blush) 40%,
+          var(--blush-deep) 100%
+        );
+        color: var(--plum);
+        font-family: "Cormorant Garamond", serif;
+        overflow: hidden;
+        min-height: 100vh;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      /* floating petals */
+      .petal {
+        position: fixed;
+        top: -40px;
+        font-size: 20px;
+        opacity: 0.75;
+        pointer-events: none;
+        animation: fall linear infinite;
+        z-index: 1;
+        color: var(--rose-deep);
+      }
+
+      @keyframes fall {
+        0% {
+          transform: translateY(-5vh) translateX(0) rotate(0deg);
+        }
+        100% {
+          transform: translateY(105vh) translateX(30px) rotate(360deg);
+        }
+      }
+
+      /* pages */
+      .page {
+        display: none;
+        height: 100vh;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 7vh 6vw;
+        position: relative;
+        z-index: 2;
+        overflow-y: auto;
+      }
+
+      @supports (height: 100dvh) {
+        .page {
+          height: 100dvh;
+        }
+      }
+
+      .page.active {
+        display: flex;
+        animation: pageIn 0.5s ease;
+      }
+
+      @keyframes pageIn {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .eyebrow {
+        font-family: "Caveat", cursive;
+        font-size: clamp(1.3rem, 3vw, 1.8rem);
+        color: var(--rose-deep);
+        letter-spacing: 0.05em;
+        margin-bottom: 0.5rem;
+      }
+
+      h1 {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-weight: 600;
+        font-size: clamp(2.6rem, 7vw, 5rem);
+        line-height: 1.1;
+        color: var(--plum);
+        max-width: 14ch;
+      }
+
+      h1 span {
+        color: var(--rose-deep);
+      }
+
+      .sub {
+        margin-top: 1.5rem;
+        font-size: clamp(1.1rem, 2vw, 1.4rem);
+        max-width: 42ch;
+        color: var(--plum);
+        opacity: 0.85;
+      }
+
+      /* letter section */
+      .letter-card {
+        background: rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        border-radius: 28px;
+        padding: clamp(2rem, 5vw, 4rem);
+        max-width: 640px;
+        box-shadow: 0 20px 60px -20px rgba(184, 92, 118, 0.35);
+        position: relative;
+      }
+
+      .letter-card::before {
+        content: "✿";
+        position: absolute;
+        top: -24px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 2rem;
+        color: var(--gold);
+        background: var(--cream);
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 16px rgba(184, 92, 118, 0.25);
+      }
+
+      .letter-title {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: clamp(1.8rem, 4vw, 2.4rem);
+        color: var(--rose-deep);
+        margin-bottom: 1.5rem;
+      }
+
+      .letter-body p {
+        font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+        line-height: 1.8;
+        margin-bottom: 1.2rem;
+        text-align: left;
+      }
+
+      .signoff {
+        font-family: "Caveat", cursive;
+        font-size: 1.8rem;
+        color: var(--plum);
+        text-align: right;
+        margin-top: 1.5rem;
+      }
+
+      /* promise list */
+      .promises {
+        display: flex;
+        flex-direction: column;
+        gap: 1.1rem;
+        max-width: 520px;
+        width: 100%;
+        margin-top: 2.5rem;
+      }
+
+      .promise-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 16px;
+        padding: 1rem 1.4rem;
+        text-align: left;
+        font-size: clamp(1.05rem, 2vw, 1.25rem);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        transition: transform 0.3s ease;
+      }
+
+      .promise-item:hover {
+        transform: translateX(6px);
+      }
+
+      .promise-icon {
+        font-size: 1.4rem;
+        flex-shrink: 0;
+      }
+
+      /* interactive forgive section */
+      .forgive-wrap {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2.5rem;
+      }
+
+      .heart-big {
+        font-size: clamp(3rem, 8vw, 5rem);
+        animation: pulse 1.8s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.08);
+        }
+      }
+
+      .btn-row {
+        position: relative;
+        display: flex;
+        gap: 1.2rem;
+        align-items: center;
+        justify-content: center;
+        min-height: 90px;
+        width: 100%;
+      }
+
+      button {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.2rem;
+        font-weight: 600;
+        padding: 0.9rem 2.2rem;
+        border-radius: 999px;
+        border: none;
+        cursor: pointer;
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+
+      button:focus-visible {
+        outline: 3px solid var(--rose-deep);
+        outline-offset: 3px;
+      }
+
+      .btn-yes {
+        background: var(--rose-deep);
+        color: white;
+        box-shadow: 0 10px 24px -8px rgba(184, 92, 118, 0.6);
+      }
+
+      .btn-yes:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-no {
+        background: transparent;
+        color: var(--plum);
+        border: 1.5px solid var(--rose-deep);
+        z-index: 1;
+      }
+
+      .btn-yes {
+        position: relative;
+        z-index: 2;
+      }
+
+      /* next button */
+      .btn-next {
+        margin-top: 2.8rem;
+        background: var(--cream);
+        color: var(--rose-deep);
+        border: 1.5px solid var(--rose-deep);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1.05rem;
+      }
+
+      .btn-next:hover {
+        transform: translateY(-2px);
+        background: var(--rose-deep);
+        color: white;
+      }
+
+      .final-msg {
+        display: none;
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: clamp(1.8rem, 5vw, 3rem);
+        color: var(--rose-deep);
+        animation: appear 0.6s ease forwards;
+      }
+
+      .final-msg.show {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .final-img {
+        width: 100%;
+        max-width: 280px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px -10px rgba(184, 92, 118, 0.4);
+      }
+
+      .surprise-text {
+        font-family: "Caveat", cursive;
+        font-size: clamp(1.4rem, 4vw, 2rem);
+        color: var(--plum);
+        margin-top: -0.5rem;
+      }
+
+      @keyframes appear {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .confetti {
+        position: fixed;
+        top: -10px;
+        font-size: 1.4rem;
+        z-index: 5;
+        pointer-events: none;
+        animation: confettiFall 2.8s ease-in forwards;
+      }
+
+      @keyframes confettiFall {
+        to {
+          transform: translateY(110vh) rotate(340deg);
+          opacity: 0.2;
+        }
+      }
+
+      /* page dots */
+      .page-dots {
+        position: fixed;
+        top: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 10px;
+        z-index: 10;
+      }
+
+      .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: rgba(184, 92, 118, 0.3);
+        transition: background 0.3s ease, transform 0.3s ease;
+      }
+
+      .dot.active {
+        background: var(--rose-deep);
+        transform: scale(1.25);
+      }
+
+      footer {
+        position: fixed;
+        bottom: 10px;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        font-family: "Caveat", cursive;
+        font-size: 1.1rem;
+        color: var(--rose-deep);
+        opacity: 0.8;
+        z-index: 3;
+        pointer-events: none;
+      }
+
+      @media (max-width: 480px) {
+        .letter-card {
+          padding: 1.6rem;
+        }
+        .letter-body p {
+          font-size: 1.05rem;
+        }
+        .page {
+          padding: 6vh 6vw 8vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="petals"></div>
+
+    <nav class="page-dots" id="pageDots"></nav>
+
+    <section class="page active" id="hero">
+      <div class="eyebrow">buat kamu</div>
+      <h1>Maaf ya, <span>Ucul sayangg</span> 🌸</h1>
+      <p class="sub">
+        Ada yang mau aku omongin. Boleh diluangin waktunya sebentar?
+      </p>
+      <button class="btn-next next-btn">Lanjut →</button>
+    </section>
+
+    <section class="page" id="letter">
+      <div class="letter-card">
+        <div class="letter-title">so sowrrrii yaaaaaa</div>
+        <div class="letter-body">
+          <p>
+            Perilaku Aku salah pas kamu lagi ngambek, malah kerasa kaya
+            nyepelein perasaan kamu. Padahal harusnya aku anggep serius,
+            bukan malah bercanda
+          </p>
+          <p>Maaf udah bikin kamu ngerasa kecewa. Itu bukan maksud aku.</p>
+          <p>Kasih aku kesempatan buat memperbaiki, ya 💗</p>
+        </div>
+        <div class="signoff">— aku</div>
+      </div>
+      <button class="btn-next next-btn">Lanjut →</button>
+    </section>
+
+    <section class="page" id="promises">
+      <div class="eyebrow">yang mau aku perbaiki</div>
+      <h1 style="font-size: clamp(2rem, 5vw, 3rem)">Ke depannya</h1>
+      <div class="promises">
+        <div class="promise-item">
+          <span class="promise-icon">🌷</span> Aku janji bakal ga engga gitu
+          lagi dan jadi lebih baik
+        </div>
+      </div>
+      <button class="btn-next next-btn">Lanjut →</button>
+    </section>
+
+    <section class="page" id="forgive">
+      <div class="forgive-wrap">
+        <div class="heart-big">💗</div>
+        <h1 style="font-size: clamp(1.8rem, 5vw, 2.6rem)">
+          Boleh aku dimaafkan?
+        </h1>
+        <div class="btn-row" id="btnRow">
+          <button class="btn-no" id="btnNo">engga dimaafin</button>
+          <button class="btn-yes" id="btnYes">dimaafin 💗</button>
+        </div>
+        <div class="final-msg" id="finalMsg">
+          <img
+            src="cute_apology.png"
+            alt="cute cat holding flowers"
+            class="final-img"
+          />
+          <div>YAYYY makasiii yaa, Ucul. 💗</div>
+          <div class="surprise-text">sekarang coba kamu keluar rumah ✨</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>khusus buat kamu 🌷</footer>
+
+    <script>
+      // floating petals background
+      const petalsContainer = document.getElementById("petals");
+      const petalEmojis = ["🌸", "🌷", "💮", "🌺"];
+      for (let i = 0; i < 14; i++) {
+        const p = document.createElement("div");
+        p.className = "petal";
+        p.textContent =
+          petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.fontSize = 14 + Math.random() * 16 + "px";
+        p.style.animationDuration = 10 + Math.random() * 12 + "s";
+        p.style.animationDelay = Math.random() * 10 + "s";
+        petalsContainer.appendChild(p);
+      }
+
+      // ---- pagination ----
+      const pages = Array.from(document.querySelectorAll(".page"));
+      const dotsContainer = document.getElementById("pageDots");
+      let currentPage = 0;
+
+      pages.forEach((_, i) => {
+        const dot = document.createElement("div");
+        dot.className = "dot" + (i === 0 ? " active" : "");
+        dotsContainer.appendChild(dot);
+      });
+      const dots = Array.from(dotsContainer.children);
+
+      function showPage(index) {
+        pages[currentPage].classList.remove("active");
+        dots[currentPage].classList.remove("active");
+        currentPage = index;
+        pages[currentPage].classList.add("active");
+        dots[currentPage].classList.add("active");
+      }
+
+      document.querySelectorAll(".next-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (currentPage < pages.length - 1) showPage(currentPage + 1);
+        });
+      });
+
+      // optional: swipe left to go next page on mobile
+      let touchStartX = null;
+      document.addEventListener("touchstart", (e) => {
+        touchStartX = e.touches[0].clientX;
+      });
+      document.addEventListener("touchend", (e) => {
+        if (touchStartX === null) return;
+        const diff = e.changedTouches[0].clientX - touchStartX;
+        if (diff < -60 && currentPage < pages.length - 1) {
+          showPage(currentPage + 1);
+        }
+        touchStartX = null;
+      });
+
+      // playful dodge button that moves away from the cursor and becomes hard to click
+      const btnNo = document.getElementById("btnNo");
+      const btnRow = document.getElementById("btnRow");
+      const btnYes = document.getElementById("btnYes");
+      const finalMsg = document.getElementById("finalMsg");
+      let dodgeCount = 0;
+
+      function moveNoButton() {
+        btnNo.style.position = "absolute";
+        const rowRect = btnRow.getBoundingClientRect();
+        const btnRect = btnNo.getBoundingClientRect();
+        const maxX = Math.max(0, rowRect.width - btnRect.width - 16);
+        const maxY = Math.max(0, 70);
+        const newX = Math.random() * maxX;
+        const newY = Math.random() * maxY;
+        btnNo.style.left = `${newX}px`;
+        btnNo.style.top = `${newY}px`;
+        btnNo.style.transform = "translate(0, 0)";
+      }
+
+      btnNo.addEventListener("mouseenter", moveNoButton);
+      btnNo.addEventListener("mousemove", moveNoButton);
+      btnNo.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        dodgeCount++;
+        if (dodgeCount >= 3) {
+          btnNo.textContent = "Aduh, nggak bisa 😅";
+          btnNo.style.opacity = "0.6";
+          btnNo.style.pointerEvents = "none";
+          return;
+        }
+        moveNoButton();
+      });
+
+      function celebrate() {
+        finalMsg.classList.add("show");
+        btnRow.style.display = "none";
+        const emojis = ["🌸", "💗", "🌷", "✨", "💮"];
+        for (let i = 0; i < 28; i++) {
+          const c = document.createElement("div");
+          c.className = "confetti";
+          c.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          c.style.left = Math.random() * 100 + "vw";
+          c.style.animationDelay = Math.random() * 0.6 + "s";
+          c.style.fontSize = 14 + Math.random() * 14 + "px";
+          document.body.appendChild(c);
+          setTimeout(() => c.remove(), 3200);
+        }
+      }
+
+      btnYes.addEventListener("click", celebrate);
+    </script>
+  </body>
+</html>
